@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flask Starter Application</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <h1>Flask Starter Application</h1>
+    <p>Your Python Flask server is running.</p>
+
+    <section class="card">
+      <h2>Endpoints</h2>
+      <ul>
+        <li><code>GET /</code> — This page</li>
+        <li><code>GET /health</code> — JSON health check</li>
+        <li><code>GET /api/items</code> — List items</li>
+        <li><code>POST /api/items</code> — Create an item (<code>{"title": "..."}</code>)</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Sample Items</h2>
+      <ul>
+        {% for item in items %}
+          <li>
+            <strong>#{{ item.id }}</strong> {{ item.title }}
+            {% if item.completed %}<span class="badge">Done</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
